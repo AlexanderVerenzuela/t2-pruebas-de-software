@@ -3,11 +3,14 @@ package com.hotel.reserva.service;
 import com.hotel.reserva.repository.ReservaRepository;
 
 import java.time.LocalDate;
+import java.util.regex.Pattern;
 
 public class ReservaService {
 
     public static final String MSG_DATOS_REQUERIDOS = "Debe ingresar los datos requeridos";
     public static final String MSG_HABITACION_INVALIDA = "Ingrese una habitación valida";
+
+    private static final Pattern PATRON_HABITACION = Pattern.compile("^[1-3][0-9]{2}$");
 
     private final ReservaRepository reservaRepository;
 
@@ -19,7 +22,7 @@ public class ReservaService {
         if (esCampoVacio(numeroHabitacion) || esCampoVacio(nombreCliente) || fechaReserva == null) {
             return MSG_DATOS_REQUERIDOS;
         }
-        if (!numeroHabitacion.matches("^[1-3][0-9]{2}$")) {
+        if (!esHabitacionValida(numeroHabitacion)) {
             return MSG_HABITACION_INVALIDA;
         }
         return "";
@@ -27,5 +30,9 @@ public class ReservaService {
 
     private boolean esCampoVacio(String valor) {
         return valor == null || valor.isBlank();
+    }
+
+    private boolean esHabitacionValida(String numeroHabitacion) {
+        return PATRON_HABITACION.matcher(numeroHabitacion.trim()).matches();
     }
 }
