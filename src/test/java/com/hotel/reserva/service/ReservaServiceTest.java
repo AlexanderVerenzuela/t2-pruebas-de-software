@@ -50,4 +50,13 @@ class ReservaServiceTest {
         assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
         verify(reservaRepository, never()).guardar(any());
     }
+
+    @Test
+    @DisplayName("Test 4: Debe mostrar error cuando la fecha de reserva no es mayor a la fecha actual")
+    void test4_fechaReservaNoMayorActual_debeMostrarMensajeFechaValida() {
+        String resultado = reservaService.registrarHabitacion("204", "Carlos Perez", LocalDate.now());
+
+        assertEquals("Debe ingresar una fecha valida", resultado);
+        verify(reservaRepository, never()).guardar(any());
+    }
 }
