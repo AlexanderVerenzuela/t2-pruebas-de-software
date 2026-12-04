@@ -10,6 +10,7 @@ public class ReservaService {
     public static final String MSG_DATOS_REQUERIDOS = "Debe ingresar los datos requeridos";
     public static final String MSG_HABITACION_INVALIDA = "Ingrese una habitación valida";
     public static final String MSG_NOMBRE_INVALIDO = "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+    public static final String MSG_FECHA_INVALIDA = "Debe ingresar una fecha valida";
 
     private static final Pattern PATRON_HABITACION = Pattern.compile("^[1-3][0-9]{2}$");
 
@@ -29,6 +30,9 @@ public class ReservaService {
         if (!esNombreValido(nombreCliente)) {
             return MSG_NOMBRE_INVALIDO;
         }
+        if (!esFechaValida(fechaReserva)) {
+            return MSG_FECHA_INVALIDA;
+        }
         return "";
     }
 
@@ -45,5 +49,9 @@ public class ReservaService {
                 .filter(Character::isLetter)
                 .count();
         return cantidadLetras >= 4;
+    }
+
+    private boolean esFechaValida(LocalDate fechaReserva) {
+        return fechaReserva.isAfter(LocalDate.now());
     }
 }
