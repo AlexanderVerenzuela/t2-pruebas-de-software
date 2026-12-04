@@ -14,6 +14,7 @@ public class ReservaService {
     public static final String MSG_FECHA_INVALIDA = "Debe ingresar una fecha valida";
     public static final String MSG_REGISTRO_EXITOSO = "El registro ha sido exitoso";
 
+    private static final int MIN_LETRAS_NOMBRE = 4;
     private static final Pattern PATRON_HABITACION = Pattern.compile("^[1-3][0-9]{2}$");
 
     private final ReservaRepository reservaRepository;
@@ -23,6 +24,17 @@ public class ReservaService {
     }
 
     public String registrarHabitacion(String numeroHabitacion, String nombreCliente, LocalDate fechaReserva) {
+        String errorValidacion = validarDatos(numeroHabitacion, nombreCliente, fechaReserva);
+        if (errorValidacion != null) {
+            return errorValidacion;
+        }
+
+        Reserva nuevaReserva = new Reserva(numeroHabitacion.trim(), nombreCliente.trim(), fechaReserva);
+        reservaRepository.guardar(nuevaReserva);
+        return MSG_REGISTRO_EXITOSO;
+    }
+
+    private String validarDatos(String numeroHabitacion, String nombreCliente, LocalDate fechaReserva) {
         if (esCampoVacio(numeroHabitacion) || esCampoVacio(nombreCliente) || fechaReserva == null) {
             return MSG_DATOS_REQUERIDOS;
         }
@@ -35,10 +47,7 @@ public class ReservaService {
         if (!esFechaValida(fechaReserva)) {
             return MSG_FECHA_INVALIDA;
         }
-
-        Reserva nuevaReserva = new Reserva(numeroHabitacion.trim(), nombreCliente.trim(), fechaReserva);
-        reservaRepository.guardar(nuevaReserva);
-        return MSG_REGISTRO_EXITOSO;
+        return null;
     }
 
     private boolean esCampoVacio(String valor) {
@@ -53,7 +62,7 @@ public class ReservaService {
         long cantidadLetras = nombreCliente.chars()
                 .filter(Character::isLetter)
                 .count();
-        return cantidadLetras >= 4;
+        return cantidadLetras >= MIN_LETRAS_NOMBRE;
     }
 
     private boolean esFechaValida(LocalDate fechaReserva) {
