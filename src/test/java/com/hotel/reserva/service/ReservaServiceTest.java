@@ -1,5 +1,6 @@
 package com.hotel.reserva.service;
 
+import com.hotel.reserva.model.Reserva;
 import com.hotel.reserva.repository.ReservaRepository;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -13,7 +14,9 @@ import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class ReservaServiceTest {
@@ -58,5 +61,16 @@ class ReservaServiceTest {
 
         assertEquals("Debe ingresar una fecha valida", resultado);
         verify(reservaRepository, never()).guardar(any());
+    }
+
+    @Test
+    @DisplayName("Test 5: Debe registrar la habitacion exitosamente cuando todos los datos son validos")
+    void test5_datosValidos_debeRegistrarExitosamente() {
+        when(reservaRepository.guardar(any(Reserva.class))).thenReturn(true);
+
+        String resultado = reservaService.registrarHabitacion("305", "Alexander Verenzuela", LocalDate.now().plusDays(5));
+
+        assertEquals("El registro ha sido exitoso", resultado);
+        verify(reservaRepository, times(1)).guardar(any(Reserva.class));
     }
 }
