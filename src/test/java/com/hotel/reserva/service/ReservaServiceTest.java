@@ -32,4 +32,13 @@ class ReservaServiceTest {
         assertEquals("Debe ingresar los datos requeridos", resultado);
         verify(reservaRepository, never()).guardar(any());
     }
+
+    @Test
+    @DisplayName("Test 2: Debe mostrar error cuando el numero de habitacion no inicia con 1, 2 o 3 o no tiene 3 digitos")
+    void test2_numeroHabitacionInvalido_debeMostrarMensajeHabitacionValida() {
+        String resultado = reservaService.registrarHabitacion("405", "Carlos Perez", LocalDate.now().plusDays(2));
+
+        assertEquals("Ingrese una habitación valida", resultado);
+        verify(reservaRepository, never()).guardar(any());
+    }
 }
